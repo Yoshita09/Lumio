@@ -7,6 +7,7 @@
 [Ll]ogs/
 [Mm]emoryCaptures/
 
+
 # Visual Studio
 .vs/
 *.csproj
@@ -14,6 +15,7 @@
 *.user
 *.pidb
 *.booproj
+*_BackUpThisFolder_ButDontShipItWithYourGame/
 
 # Android
 .gradle/
