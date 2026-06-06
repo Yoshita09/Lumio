@@ -1,0 +1,5 @@
+/Users/yoshitasinghal/Desktop/Lumio/lumio-ar/LumioAR/.utmp/RelWithDebInfo/3r4x3410/arm64-v8a/CMakeFiles/edit_cache.dir
+/Users/yoshitasinghal/Desktop/Lumio/lumio-ar/LumioAR/.utmp/RelWithDebInfo/3r4x3410/arm64-v8a/CMakeFiles/rebuild_cache.dir
+/Users/yoshitasinghal/Desktop/Lumio/lumio-ar/LumioAR/.utmp/RelWithDebInfo/3r4x3410/arm64-v8a/GameActivity/CMakeFiles/game.dir
+/Users/yoshitasinghal/Desktop/Lumio/lumio-ar/LumioAR/.utmp/RelWithDebInfo/3r4x3410/arm64-v8a/GameActivity/CMakeFiles/edit_cache.dir
+/Users/yoshitasinghal/Desktop/Lumio/lumio-ar/LumioAR/.utmp/RelWithDebInfo/3r4x3410/arm64-v8a/GameActivity/CMakeFiles/rebuild_cache.dir

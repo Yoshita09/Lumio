@@ -1,0 +1,2 @@
+/Users/yoshitasinghal/Desktop/Lumio/lumio-ar/LumioAR/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/cpp/CMakeLists.txt
+/Users/yoshitasinghal/Desktop/Lumio/lumio-ar/LumioAR/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/cpp/GameActivity/CMakeLists.txt

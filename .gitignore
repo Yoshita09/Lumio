@@ -1,0 +1,29 @@
+# Unity
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Mm]emoryCaptures/
+
+# Visual Studio
+.vs/
+*.csproj
+*.sln
+*.user
+*.pidb
+*.booproj
+
+# Android
+.gradle/
+
+# Mac
+.DS_Store
+
+# Node
+node_modules/
+
+# React Native
+android/app/build/
+ios/build/
