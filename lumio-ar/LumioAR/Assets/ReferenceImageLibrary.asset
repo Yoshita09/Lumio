@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848409ee8ba454f42a5ddff137688a27, type: 3}
+  m_Name: ReferenceImageLibrary
+  m_EditorClassIdentifier: Unity.XR.ARSubsystems::UnityEngine.XR.ARSubsystems.XRReferenceImageLibrary
+  m_GuidLow: 5724619111390944190
+  m_GuidHigh: 14651798470761092491
+  m_DataStore:
+    m_Storage: []
+  m_Images:
+  - m_SerializedGuid:
+      m_GuidLow: 5137027135356204422
+      m_GuidHigh: 15628123623698298555
+    m_SerializedTextureGuid:
+      m_GuidLow: 349983403883766043
+      m_GuidHigh: 13205436982284152825
+    m_Size: {x: 0.1, y: 0.1}
+    m_SpecifySize: 1
+    m_Name: Mars
+    m_Texture: {fileID: 2800000, guid: 31c6211b640d04dbf96fda50f82243b7, type: 3}
+  - m_SerializedGuid:
+      m_GuidLow: 4623414034558405602
+      m_GuidHigh: 483504274927027898
+    m_SerializedTextureGuid:
+      m_GuidLow: 9523273303098149449
+      m_GuidHigh: 2934971006998769720
+    m_Size: {x: 0.1, y: 0.1}
+    m_SpecifySize: 1
+    m_Name: earth
+    m_Texture: {fileID: 2800000, guid: da204a49769c842938703baa941cbb28, type: 3}

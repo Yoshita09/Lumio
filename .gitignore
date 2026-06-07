@@ -29,3 +29,16 @@ node_modules/
 # React Native
 android/app/build/
 ios/build/
+
+# Unity builds
+*.apk
+*.aab
+
+# Large models
+*.tgz
+*.apk
+*.aab
+*.obj
+*.OBJ
+*.glb
+*.gltf

@@ -2,6 +2,7 @@ import {
   View,
   Text,
   StyleSheet,
+  TouchableOpacity,
 } from "react-native";
 
 import {
@@ -34,13 +35,19 @@ export default function ConceptCard({
   title,
   subtitle,
   icon,
+  onPress,
 }: {
   title: string;
   subtitle: string;
   icon: string;
+  onPress?: () => void;
 }) {
   return (
-    <View style={styles.card}>
+    <TouchableOpacity
+      style={styles.card}
+      activeOpacity={0.8}
+      onPress={onPress}
+    >
       <View style={styles.left}>
         {getIcon(icon)}
 
@@ -59,7 +66,7 @@ export default function ConceptCard({
         size={18}
         color={Colors.textSecondary}
       />
-    </View>
+    </TouchableOpacity>
   );
 }
 
