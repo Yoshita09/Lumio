@@ -30,6 +30,17 @@ node_modules/
 android/app/build/
 ios/build/
 
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+env/
+.venv/
 # Unity builds
 *.apk
 *.aab

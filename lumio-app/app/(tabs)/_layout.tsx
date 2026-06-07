@@ -1,66 +1,44 @@
-import { Tabs } from "expo-router";
-import {
-  House,
-  ScanLine,
-  Bookmark,
-  User,
-} from "lucide-react-native";
-import { StatusBar } from "expo-status-bar";
+import { Tabs } from 'expo-router';
+import { House, ScanLine } from 'lucide-react-native';
+import { colors } from '../../src/tokens/colors';
+import { fontSize } from '../../src/tokens/typography';
 
 export default function TabLayout() {
   return (
-    
-    
     <Tabs
       screenOptions={{
         headerShown: false,
-
-        tabBarActiveTintColor: "#2563EB",
-        tabBarInactiveTintColor: "#94A3B8",
-
+        tabBarActiveTintColor: colors.tabActive,
+        tabBarInactiveTintColor: colors.tabInactive,
         tabBarStyle: {
-          height: 70,
-          paddingBottom: 10,
+          backgroundColor: colors.tabBarBackground,
+          borderTopColor: colors.tabBarBorder,
+          borderTopWidth: 1,
+          height: 80,
+          paddingBottom: 20,
           paddingTop: 8,
+        },
+        tabBarLabelStyle: {
+          fontSize: fontSize.xs,
+          marginTop: 2,
         },
       }}
     >
       <Tabs.Screen
         name="index"
         options={{
-          title: "Home",
+          title: 'Home',
           tabBarIcon: ({ color, size }) => (
-            <House color={color} size={size} />
+            <House color={color} size={size} strokeWidth={1.5} />
           ),
         }}
       />
-
       <Tabs.Screen
         name="scan"
         options={{
-          title: "Scan",
+          title: 'Scan',
           tabBarIcon: ({ color, size }) => (
-            <ScanLine color={color} size={size} />
-          ),
-        }}
-      />
-
-      <Tabs.Screen
-        name="library"
-        options={{
-          title: "Library",
-          tabBarIcon: ({ color, size }) => (
-            <Bookmark color={color} size={size} />
-          ),
-        }}
-      />
-
-      <Tabs.Screen
-        name="profile"
-        options={{
-          title: "Me",
-          tabBarIcon: ({ color, size }) => (
-            <User color={color} size={size} />
+            <ScanLine color={color} size={size} strokeWidth={1.5} />
           ),
         }}
       />
