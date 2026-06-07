@@ -29,3 +29,15 @@ node_modules/
 # React Native
 android/app/build/
 ios/build/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+env/
+.venv/

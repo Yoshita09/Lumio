@@ -1,90 +1,197 @@
-import React, { useState } from "react";
+import React, { useState } from 'react';
 import {
   View,
   Text,
-  StyleSheet,
   TextInput,
   TouchableOpacity,
+  StyleSheet,
   ScrollView,
-} from "react-native";
-
-import { Camera, Image, Sparkles } from "lucide-react-native";
-import { router } from "expo-router";
-
-import { Colors } from "../../constants/colors";
-import TopBar from "../../components/TopBar";
+  Alert,
+  ActivityIndicator,
+} from 'react-native';
+import { useRouter } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Camera, Image, Sparkles } from 'lucide-react-native';
+import * as ImagePicker from 'expo-image-picker';
+import { colors } from '../../src/tokens/colors';
+import { fontSize, fontWeight } from '../../src/tokens/typography';
+import { spacing, borderRadius } from '../../src/tokens/spacing';
+import { analyzeInput } from '../../services/api';
+import AppHeader from '../../src/components/ui/AppHeader';
+import Button from '../../src/components/ui/Button';
 
 export default function ScanScreen() {
-  const [concept, setConcept] = useState("");
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const [concept, setConcept] = useState('');
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [activeTab, setActiveTab] = useState<'text' | 'camera' | 'upload'>('text');
+
+  async function handleTextAnalyze() {
+    if (!concept.trim() || isAnalyzing) return;
+    setIsAnalyzing(true);
+    try {
+      const result = await analyzeInput('text', concept.trim());
+      router.push({
+        pathname: '/result',
+        params: {
+          concept_id: result.concept_id,
+          concept_name: result.concept_name,
+          summary: result.summary,
+          key_facts: JSON.stringify(result.key_facts),
+          model_tier: String(result.model_tier),
+          model_url: result.model_url ?? '',
+          generation_job_id: result.generation_job_id ?? '',
+        },
+      });
+    } catch (err) {
+      Alert.alert('Error', 'Failed to analyze input. Please try again.');
+    } finally {
+      setIsAnalyzing(false);
+    }
+  }
+
+  async function processImageAnalysis(uri: string, mode: 'ocr' | 'image') {
+    setIsAnalyzing(true);
+    try {
+      const result = await analyzeInput(mode, undefined, uri);
+      router.push({
+        pathname: '/result',
+        params: {
+          concept_id: result.concept_id,
+          concept_name: result.concept_name,
+          summary: result.summary,
+          key_facts: JSON.stringify(result.key_facts),
+          model_tier: String(result.model_tier),
+          model_url: result.model_url ?? '',
+          generation_job_id: result.generation_job_id ?? '',
+        },
+      });
+    } catch (err) {
+      console.error(err);
+      Alert.alert('Analysis Failed', 'Could not extract concept from image. Please try again.');
+    } finally {
+      setIsAnalyzing(false);
+    }
+  }
+
+  async function handleImageUpload() {
+    const permissionResult = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (!permissionResult.granted) {
+      Alert.alert('Permission Denied', 'Permission to access gallery is required.');
+      return;
+    }
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ['images'],
+      quality: 0.8,
+    });
+    if (!result.canceled && result.assets && result.assets.length > 0) {
+      await processImageAnalysis(result.assets[0].uri, 'image');
+    }
+  }
+
+  async function handleCameraScan() {
+    const permissionResult = await ImagePicker.requestCameraPermissionsAsync();
+    if (!permissionResult.granted) {
+      Alert.alert('Permission Denied', 'Permission to access camera is required.');
+      return;
+    }
+    const result = await ImagePicker.launchCameraAsync({
+      mediaTypes: ['images'],
+      quality: 0.8,
+    });
+    if (!result.canceled && result.assets && result.assets.length > 0) {
+      await processImageAnalysis(result.assets[0].uri, 'ocr');
+    }
+  }
 
   return (
-        <View style={styles.container}> 
-        <View style={styles.headerSection}>
-        <TopBar
-  title="Scan"
-  subtitle="Discover Concepts"
-/>
-    </View>
-    <ScrollView
-      style={styles.container}
-      contentContainerStyle={styles.content}
-    >
-    
+    <View style={styles.container}>
+      <AppHeader title="Scan & Discover" />
 
-      <Text style={styles.subtitle}>
-        Turn images, diagrams and text into interactive AR learning.
-      </Text>
-
-      <TouchableOpacity style={styles.card}>
-        <Camera size={28} color="#2563EB" />
-
-        <View>
-          <Text style={styles.cardTitle}>
-            Camera Scan
-          </Text>
-
-          <Text style={styles.cardSubtitle}>
-            Scan textbook diagrams
-          </Text>
-        </View>
-      </TouchableOpacity>
-
-      <TouchableOpacity style={styles.card}>
-        <Image size={28} color="#2563EB" />
-
-        <View>
-          <Text style={styles.cardTitle}>
-            Upload Image
-          </Text>
-
-          <Text style={styles.cardSubtitle}>
-            Choose from gallery
-          </Text>
-        </View>
-      </TouchableOpacity>
-
-      <Text style={styles.label}>
-        Type Concept
-      </Text>
-
-      <TextInput
-        style={styles.input}
-        placeholder="Heart, Brain, DNA..."
-        value={concept}
-        onChangeText={setConcept}
-      />
-
-      <TouchableOpacity
-  style={styles.button}
-  onPress={() => router.push("/result")}
->
-        <Sparkles color="white" size={20} />
-
-        <Text style={styles.buttonText}>
-          Generate AR Experience
+      <ScrollView
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+      >
+        <Text style={styles.subtitle}>
+          Turn images, diagrams and text into interactive AR learning.
         </Text>
-      </TouchableOpacity>
-    </ScrollView>
+
+        {/* Input Method Tabs */}
+        <View style={styles.tabRow}>
+          {(['text', 'camera', 'upload'] as const).map((tab) => (
+            <TouchableOpacity
+              key={tab}
+              style={[styles.tab, activeTab === tab && styles.tabActive]}
+              onPress={() => setActiveTab(tab)}
+            >
+              <Text style={[styles.tabLabel, activeTab === tab && styles.tabLabelActive]}>
+                {tab === 'text' ? 'Type' : tab === 'camera' ? 'Camera' : 'Upload'}
+              </Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+
+        {/* Text Input Mode */}
+        {activeTab === 'text' && (
+          <View>
+            <TouchableOpacity style={styles.card} onPress={() => {}}>
+              <Sparkles size={24} color={colors.accent} />
+              <View style={styles.cardContent}>
+                <Text style={styles.cardTitle}>Type a Concept</Text>
+                <Text style={styles.cardSubtitle}>
+                  Enter any topic to get an AI-powered AR experience
+                </Text>
+              </View>
+            </TouchableOpacity>
+
+            <TextInput
+              style={styles.input}
+              placeholder="Heart, Brain, DNA, Solar System..."
+              placeholderTextColor={colors.textDisabled}
+              value={concept}
+              onChangeText={setConcept}
+              autoCorrect={false}
+              testID="scan-text-input"
+            />
+
+            <Button
+              label={isAnalyzing ? 'Analyzing...' : 'Generate AR Experience'}
+              onPress={handleTextAnalyze}
+              loading={isAnalyzing}
+              disabled={!concept.trim()}
+              style={styles.analyzeButton}
+              testID="scan-analyze-btn"
+            />
+          </View>
+        )}
+
+        {/* Camera Mode */}
+        {activeTab === 'camera' && (
+          <TouchableOpacity style={styles.card} onPress={handleCameraScan}>
+            <Camera size={24} color={colors.accent} />
+            <View style={styles.cardContent}>
+              <Text style={styles.cardTitle}>Camera Scan</Text>
+              <Text style={styles.cardSubtitle}>
+                Scan textbook diagrams for instant AR
+              </Text>
+            </View>
+          </TouchableOpacity>
+        )}
+
+        {/* Upload Mode */}
+        {activeTab === 'upload' && (
+          <TouchableOpacity style={styles.card} onPress={handleImageUpload}>
+            <Image size={24} color={colors.accent} />
+            <View style={styles.cardContent}>
+              <Text style={styles.cardTitle}>Upload Image</Text>
+              <Text style={styles.cardSubtitle}>
+                Choose from gallery for OCR analysis
+              </Text>
+            </View>
+          </TouchableOpacity>
+        )}
+      </ScrollView>
     </View>
   );
 }
@@ -92,80 +199,79 @@ export default function ScanScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.background,
+    backgroundColor: colors.background,
   },
-
   content: {
-    padding: 24,
+    padding: spacing.lg,
   },
-
-  title: {
-    fontSize: 30,
-    fontWeight: "800",
-    color: Colors.textPrimary,
-  },
-
   subtitle: {
-    marginTop: 0,
-    marginBottom: 18,
-    color: Colors.textSecondary,
+    fontSize: fontSize.sm,
+    color: colors.textSecondary,
     lineHeight: 22,
+    marginBottom: spacing.lg,
   },
-
+  tabRow: {
+    flexDirection: 'row',
+    gap: spacing.xs,
+    marginBottom: spacing.lg,
+  },
+  tab: {
+    flex: 1,
+    paddingVertical: spacing.sm,
+    borderRadius: borderRadius.md,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
+    alignItems: 'center',
+  },
+  tabActive: {
+    backgroundColor: colors.accentMuted,
+    borderColor: colors.accent,
+  },
+  tabLabel: {
+    fontSize: fontSize.sm,
+    fontWeight: fontWeight.medium,
+    color: colors.textSecondary,
+  },
+  tabLabelActive: {
+    color: colors.accent,
+    fontWeight: fontWeight.semiBold,
+  },
   card: {
-    backgroundColor: "#FFF",
-    borderRadius: 20,
-    padding: 20,
-    marginBottom: 16,
-
-    flexDirection: "row",
-    gap: 16,
-    alignItems: "center",
+    backgroundColor: colors.surface,
+    borderRadius: borderRadius.lg,
+    padding: spacing.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+    flexDirection: 'row',
+    gap: spacing.md,
+    alignItems: 'center',
+    marginBottom: spacing.md,
   },
-
+  cardContent: {
+    flex: 1,
+  },
   cardTitle: {
-    fontSize: 18,
-    fontWeight: "700",
+    fontSize: fontSize.base,
+    fontWeight: fontWeight.semiBold,
+    color: colors.textPrimary,
   },
-
   cardSubtitle: {
-    marginTop: 4,
-    color: Colors.textSecondary,
+    fontSize: fontSize.sm,
+    color: colors.textSecondary,
+    marginTop: 2,
   },
-
-  label: {
-    fontWeight: "700",
-    marginTop: 10,
-    marginBottom: 10,
-  },
-
   input: {
-    backgroundColor: "#FFF",
-    borderRadius: 16,
-    padding: 16,
+    backgroundColor: colors.surface,
+    borderRadius: borderRadius.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+    padding: spacing.md,
+    fontSize: fontSize.base,
+    color: colors.textPrimary,
+    marginBottom: spacing.md,
   },
-
-  button: {
-    backgroundColor: "#2563EB",
-    marginTop: 20,
-    borderRadius: 18,
-    padding: 18,
-
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center",
-    gap: 10,
+  analyzeButton: {
+    marginTop: spacing.xs,
   },
-
-  buttonText: {
-    color: "white",
-    fontWeight: "700",
-    fontSize: 16,
-  },
-    headerSection: {
-  backgroundColor: "#0F172A",
-  
-  paddingHorizontal: 24,
-  paddingBottom: 0,
-    }
 });

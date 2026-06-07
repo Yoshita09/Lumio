@@ -1,0 +1,312 @@
+[
+  {
+    "concept_id": "human-heart",
+    "concept_name": "Human Heart",
+    "category": "Biology",
+    "model_file": "heart.glb",
+    "model_url": "https://storage.lumio.dev/models/heart.glb",
+    "icon_url": "https://storage.lumio.dev/icons/heart.png",
+    "summary": "The human heart is a muscular organ roughly the size of a fist, located slightly left of center in the chest. It pumps blood through the circulatory system, delivering oxygen and nutrients to every cell in the body while removing carbon dioxide and waste products.",
+    "key_facts": [
+      "Beats approximately 100,000 times per day",
+      "Pumps about 2,000 gallons of blood daily",
+      "Has four chambers: two atria and two ventricles",
+      "The right side pumps blood to the lungs, the left to the body",
+      "Electrical signals from the sinoatrial node control the heartbeat"
+    ],
+    "hotspots": [
+      { "label": "Left Ventricle", "description": "The strongest chamber, pumps oxygenated blood to the entire body through the aorta.", "position": { "x": -0.5, "y": 0.2, "z": 0.0 } },
+      { "label": "Right Atrium", "description": "Receives deoxygenated blood from the body via the superior and inferior vena cava.", "position": { "x": 0.5, "y": 0.5, "z": 0.0 } },
+      { "label": "Aorta", "description": "The largest artery in the body, carries oxygenated blood from the left ventricle.", "position": { "x": 0.0, "y": 0.8, "z": 0.2 } }
+    ],
+    "voice_script": "This is the human heart, a muscular organ that serves as the body's circulatory pump. It has four chambers. The right atrium receives deoxygenated blood from the body. The right ventricle pumps it to the lungs. The left atrium receives oxygenated blood from the lungs. And the left ventricle, the strongest chamber, pumps it to the entire body through the aorta.",
+    "aliases": ["cardiac organ", "heart anatomy", "heart structure", "the heart"]
+  },
+  {
+    "concept_id": "human-brain",
+    "concept_name": "Human Brain",
+    "category": "Biology",
+    "model_file": "brain.glb",
+    "model_url": "https://storage.lumio.dev/models/brain.glb",
+    "icon_url": "https://storage.lumio.dev/icons/brain.png",
+    "summary": "The human brain is the most complex organ in the body, containing approximately 86 billion neurons. It serves as the command center for the nervous system, controlling thought, memory, emotion, movement, and every process that regulates the body.",
+    "key_facts": [
+      "Weighs about 3 pounds (1.4 kg)",
+      "Contains roughly 86 billion neurons",
+      "Uses about 20% of the body's total energy",
+      "Divided into left and right hemispheres connected by the corpus callosum",
+      "The cerebral cortex has approximately 16 billion neurons"
+    ],
+    "hotspots": [
+      { "label": "Frontal Lobe", "description": "Responsible for reasoning, planning, speech, movement, and problem solving.", "position": { "x": 0.0, "y": 0.3, "z": 0.6 } },
+      { "label": "Cerebellum", "description": "Coordinates voluntary movements, balance, and motor learning.", "position": { "x": 0.0, "y": -0.3, "z": -0.5 } }
+    ],
+    "voice_script": "This is the human brain, the most complex organ in the body. The frontal lobe, at the front, handles reasoning and decision-making. The cerebellum, at the back and bottom, coordinates movement and balance.",
+    "aliases": ["the brain", "brain anatomy", "cerebrum", "neural organ"]
+  },
+  {
+    "concept_id": "human-eye",
+    "concept_name": "Eye",
+    "category": "Biology",
+    "model_file": "eye.glb",
+    "model_url": "https://storage.lumio.dev/models/eye.glb",
+    "icon_url": "https://storage.lumio.dev/icons/eye.png",
+    "summary": "The human eye is a sensory organ that detects light and converts it into electrical signals sent to the brain. It works much like a camera, with the cornea and lens focusing light onto the retina at the back of the eye.",
+    "key_facts": [
+      "Can distinguish approximately 10 million different colors",
+      "The retina contains about 120 million rod cells and 6 million cone cells",
+      "Blinks an average of 15-20 times per minute",
+      "The cornea is the only tissue in the body with no blood supply",
+      "Each eye has a blind spot where the optic nerve connects"
+    ],
+    "hotspots": [
+      { "label": "Cornea", "description": "The transparent front layer that refracts light entering the eye.", "position": { "x": 0.0, "y": 0.0, "z": 0.8 } },
+      { "label": "Retina", "description": "The light-sensitive layer at the back containing photoreceptor cells.", "position": { "x": 0.0, "y": 0.0, "z": -0.7 } }
+    ],
+    "voice_script": "This is the human eye. Light enters through the cornea, passes through the pupil, and is focused by the lens onto the retina, which converts it into neural signals for the brain.",
+    "aliases": ["human eye", "eye anatomy", "eyeball", "ocular organ"]
+  },
+  {
+    "concept_id": "dna",
+    "concept_name": "DNA",
+    "category": "Biology",
+    "model_file": "dna.glb",
+    "model_url": "https://storage.lumio.dev/models/dna.glb",
+    "icon_url": "https://storage.lumio.dev/icons/dna.png",
+    "summary": "DNA (deoxyribonucleic acid) is the molecule that carries the genetic instructions for the development, functioning, growth, and reproduction of all known organisms. Its iconic double helix structure was discovered by Watson and Crick in 1953.",
+    "key_facts": [
+      "Stands for deoxyribonucleic acid",
+      "Has a double helix structure with sugar-phosphate backbone",
+      "Uses four bases: Adenine, Thymine, Guanine, Cytosine",
+      "A pairs with T, G pairs with C (Chargaff's rules)",
+      "If uncoiled, human DNA would stretch about 6 feet long",
+      "Contains approximately 3 billion base pairs in the human genome"
+    ],
+    "hotspots": [
+      { "label": "Base Pairs", "description": "Adenine-Thymine and Guanine-Cytosine pairs form the rungs of the DNA ladder.", "position": { "x": 0.0, "y": 0.0, "z": 0.0 } },
+      { "label": "Sugar-Phosphate Backbone", "description": "The structural framework of the DNA double helix.", "position": { "x": 0.3, "y": 0.3, "z": 0.0 } }
+    ],
+    "voice_script": "This is DNA, deoxyribonucleic acid, the molecule of life. Its double helix structure contains the genetic code for all living organisms. The two strands are connected by base pairs: adenine with thymine, and guanine with cytosine.",
+    "aliases": ["deoxyribonucleic acid", "dna molecule", "double helix", "genetic code"]
+  },
+  {
+    "concept_id": "plant-cell",
+    "concept_name": "Plant Cell",
+    "category": "Biology",
+    "model_file": "plant_cell.glb",
+    "model_url": "https://storage.lumio.dev/models/plant_cell.glb",
+    "icon_url": "https://storage.lumio.dev/icons/plant_cell.png",
+    "summary": "A plant cell is a eukaryotic cell distinguished by its rigid cell wall, large central vacuole, and chloroplasts for photosynthesis. These features differentiate it from animal cells and enable plants to produce their own food from sunlight.",
+    "key_facts": [
+      "Has a rigid cell wall made of cellulose",
+      "Contains chloroplasts for photosynthesis",
+      "Has a large central vacuole for water storage",
+      "Square or rectangular in shape",
+      "Lacks centrioles, found in animal cells"
+    ],
+    "hotspots": [
+      { "label": "Chloroplast", "description": "Organelle where photosynthesis occurs, converting sunlight to chemical energy.", "position": { "x": 0.3, "y": 0.2, "z": 0.0 } },
+      { "label": "Cell Wall", "description": "Rigid outer layer made of cellulose, providing structural support.", "position": { "x": 0.8, "y": 0.0, "z": 0.0 } }
+    ],
+    "voice_script": "This is a plant cell. Unlike animal cells, it has a rigid cell wall and chloroplasts for photosynthesis. The large central vacuole stores water and helps maintain cell shape.",
+    "aliases": ["plant cell structure", "plant cell anatomy", "cell biology plant"]
+  },
+  {
+    "concept_id": "animal-cell",
+    "concept_name": "Animal Cell",
+    "category": "Biology",
+    "model_file": "animal_cell.glb",
+    "model_url": "https://storage.lumio.dev/models/animal_cell.glb",
+    "icon_url": "https://storage.lumio.dev/icons/animal_cell.png",
+    "summary": "An animal cell is a eukaryotic cell that lacks a cell wall and chloroplasts. It has a flexible cell membrane and contains organelles like mitochondria, nucleus, and endoplasmic reticulum that perform essential life functions.",
+    "key_facts": [
+      "Has a flexible cell membrane instead of a rigid cell wall",
+      "Contains mitochondria — the powerhouse of the cell",
+      "Has centrioles for cell division",
+      "Irregular or round in shape",
+      "Does not have chloroplasts or a large central vacuole"
+    ],
+    "hotspots": [
+      { "label": "Nucleus", "description": "Contains DNA and controls cell activities.", "position": { "x": 0.0, "y": 0.0, "z": 0.0 } },
+      { "label": "Mitochondria", "description": "Produces ATP energy through cellular respiration.", "position": { "x": 0.4, "y": -0.2, "z": 0.1 } }
+    ],
+    "voice_script": "This is an animal cell. The nucleus at the center contains the cell's DNA. Mitochondria throughout the cell produce energy through cellular respiration. Unlike plant cells, animal cells have no cell wall.",
+    "aliases": ["animal cell structure", "animal cell anatomy", "cell biology animal"]
+  },
+  {
+    "concept_id": "atom",
+    "concept_name": "Atom",
+    "category": "Chemistry",
+    "model_file": "atom.glb",
+    "model_url": "https://storage.lumio.dev/models/atom.glb",
+    "icon_url": "https://storage.lumio.dev/icons/atom.png",
+    "summary": "An atom is the smallest unit of ordinary matter that forms a chemical element. It consists of a dense nucleus of protons and neutrons surrounded by a cloud of electrons. Atoms are the building blocks of all matter in the universe.",
+    "key_facts": [
+      "Made of protons, neutrons, and electrons",
+      "The nucleus contains protons (positive) and neutrons (neutral)",
+      "Electrons orbit the nucleus in energy levels or shells",
+      "Atomic number equals the number of protons",
+      "99.9% of an atom's mass is in its nucleus"
+    ],
+    "hotspots": [
+      { "label": "Nucleus", "description": "The dense central core containing protons and neutrons.", "position": { "x": 0.0, "y": 0.0, "z": 0.0 } },
+      { "label": "Electron Shell", "description": "Regions where electrons are most likely to be found.", "position": { "x": 0.5, "y": 0.3, "z": 0.0 } }
+    ],
+    "voice_script": "This is an atom, the fundamental building block of matter. At its center is the nucleus, containing positively charged protons and neutral neutrons. Electrons orbit the nucleus in shells.",
+    "aliases": ["atomic structure", "atom model", "atomic model", "bohr model"]
+  },
+  {
+    "concept_id": "electric-motor",
+    "concept_name": "Electric Motor",
+    "category": "Physics",
+    "model_file": "electric_motor.glb",
+    "model_url": "https://storage.lumio.dev/models/electric_motor.glb",
+    "icon_url": "https://storage.lumio.dev/icons/electric_motor.png",
+    "summary": "An electric motor converts electrical energy into mechanical energy using electromagnetic principles. When current flows through a coil in a magnetic field, it creates a force that causes the coil to rotate, producing motion.",
+    "key_facts": [
+      "Converts electrical energy to mechanical energy",
+      "Works on the principle of electromagnetic induction",
+      "Contains a rotor (moving part) and stator (stationary part)",
+      "Uses commutators to reverse current direction in DC motors",
+      "Found in fans, washing machines, electric vehicles, and more"
+    ],
+    "hotspots": [
+      { "label": "Rotor", "description": "The rotating part of the motor that produces mechanical output.", "position": { "x": 0.0, "y": 0.0, "z": 0.0 } },
+      { "label": "Stator", "description": "The stationary part that creates the magnetic field.", "position": { "x": 0.5, "y": 0.0, "z": 0.0 } }
+    ],
+    "voice_script": "This is an electric motor. It converts electrical energy into mechanical motion. The stator creates a magnetic field, and when current flows through the rotor's coils, electromagnetic forces cause it to spin.",
+    "aliases": ["motor", "dc motor", "electromagnetic motor", "electric engine"]
+  },
+  {
+    "concept_id": "solar-system",
+    "concept_name": "Solar System",
+    "category": "Astronomy",
+    "model_file": "solar_system.glb",
+    "model_url": "https://storage.lumio.dev/models/solar_system.glb",
+    "icon_url": "https://storage.lumio.dev/icons/solar_system.png",
+    "summary": "Our solar system consists of the Sun and everything bound to it by gravity — eight planets, dwarf planets, moons, asteroids, comets, and interplanetary dust. It formed approximately 4.6 billion years ago from a collapsing cloud of gas and dust.",
+    "key_facts": [
+      "Contains 8 planets: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune",
+      "The Sun contains 99.86% of the solar system's total mass",
+      "Formed approximately 4.6 billion years ago",
+      "Jupiter is the largest planet, with a mass 318 times that of Earth",
+      "The asteroid belt lies between Mars and Jupiter"
+    ],
+    "hotspots": [
+      { "label": "Sun", "description": "The star at the center, a ball of hot plasma generating energy through nuclear fusion.", "position": { "x": 0.0, "y": 0.0, "z": 0.0 } },
+      { "label": "Earth", "description": "The third planet from the Sun and the only known planet to harbor life.", "position": { "x": 2.0, "y": 0.0, "z": 0.0 } }
+    ],
+    "voice_script": "This is our solar system. At the center is the Sun, containing over 99 percent of the system's mass. Eight planets orbit the Sun: the four rocky inner planets and four gas and ice giants beyond the asteroid belt.",
+    "aliases": ["the solar system", "planets", "planetary system"]
+  },
+  {
+    "concept_id": "earth",
+    "concept_name": "Earth",
+    "category": "Geography",
+    "model_file": "earth.glb",
+    "model_url": "https://storage.lumio.dev/models/earth.glb",
+    "icon_url": "https://storage.lumio.dev/icons/earth.png",
+    "summary": "Earth is the third planet from the Sun and the only astronomical object known to harbor life. About 71% of its surface is covered in water, and it has a layered internal structure consisting of a crust, mantle, outer core, and inner core.",
+    "key_facts": [
+      "Only planet known to support life",
+      "71% of the surface is covered by water",
+      "Has a layered structure: crust, mantle, outer core, inner core",
+      "Tilted at 23.5 degrees, causing seasons",
+      "Has one natural satellite: the Moon"
+    ],
+    "hotspots": [
+      { "label": "Crust", "description": "The thin outermost layer, 5-70 km thick, where we live.", "position": { "x": 0.0, "y": 0.9, "z": 0.0 } },
+      { "label": "Core", "description": "The innermost layer, mostly iron and nickel, reaching 5,500°C.", "position": { "x": 0.0, "y": 0.0, "z": 0.0 } }
+    ],
+    "voice_script": "This is Earth, our home planet. It has a layered structure: a thin crust where we live, a thick mantle of hot rock, a liquid outer core, and a solid inner core of iron and nickel at temperatures rivaling the surface of the Sun.",
+    "aliases": ["planet earth", "the earth", "earth structure", "earth layers"]
+  },
+  {
+    "concept_id": "volcano",
+    "concept_name": "Volcano",
+    "category": "Geography",
+    "model_file": "volcano.glb",
+    "model_url": "https://storage.lumio.dev/models/volcano.glb",
+    "icon_url": "https://storage.lumio.dev/icons/volcano.png",
+    "summary": "A volcano is an opening in Earth's crust through which lava, volcanic ash, and gases escape during eruptions. They form at tectonic plate boundaries and hotspots, and are critical in shaping Earth's landscape and atmosphere.",
+    "key_facts": [
+      "Formed at tectonic plate boundaries or hotspots",
+      "Three types: shield, composite (stratovolcano), and cinder cone",
+      "Magma becomes lava when it reaches the surface",
+      "About 1,500 potentially active volcanoes exist worldwide",
+      "The Ring of Fire contains 75% of the world's volcanoes"
+    ],
+    "hotspots": [
+      { "label": "Magma Chamber", "description": "Underground pool of molten rock beneath the volcano.", "position": { "x": 0.0, "y": -0.5, "z": 0.0 } },
+      { "label": "Crater", "description": "The bowl-shaped opening at the summit where eruptions occur.", "position": { "x": 0.0, "y": 0.8, "z": 0.0 } }
+    ],
+    "voice_script": "This is a volcano. Deep beneath it lies a magma chamber filled with molten rock. During an eruption, magma rises through the main vent and exits through the crater at the summit as lava, ash, and gases.",
+    "aliases": ["volcanic structure", "volcano anatomy", "volcanic eruption"]
+  },
+  {
+    "concept_id": "water-molecule",
+    "concept_name": "Water Molecule",
+    "category": "Chemistry",
+    "model_file": "water_molecule.glb",
+    "model_url": "https://storage.lumio.dev/models/water_molecule.glb",
+    "icon_url": "https://storage.lumio.dev/icons/water_molecule.png",
+    "summary": "A water molecule (H₂O) consists of two hydrogen atoms bonded to one oxygen atom at a 104.5° angle. This bent shape makes water a polar molecule, giving it unique properties essential for life including high surface tension and being a universal solvent.",
+    "key_facts": [
+      "Chemical formula: H₂O — two hydrogen, one oxygen",
+      "Bond angle of 104.5 degrees creates a bent shape",
+      "Is a polar molecule: oxygen end is slightly negative",
+      "Known as the universal solvent",
+      "Has unusually high boiling point due to hydrogen bonding"
+    ],
+    "hotspots": [
+      { "label": "Oxygen", "description": "The central atom, slightly electronegative, giving water its polarity.", "position": { "x": 0.0, "y": 0.2, "z": 0.0 } },
+      { "label": "Hydrogen Bond", "description": "Weak bonds between water molecules responsible for many of water's unique properties.", "position": { "x": 0.3, "y": -0.1, "z": 0.0 } }
+    ],
+    "voice_script": "This is a water molecule, H2O. The oxygen atom is bonded to two hydrogen atoms at a 104.5-degree angle. This bent shape makes water polar, which is why it's called the universal solvent.",
+    "aliases": ["h2o", "water", "water structure", "water chemistry"]
+  },
+  {
+    "concept_id": "benzene",
+    "concept_name": "Benzene",
+    "category": "Chemistry",
+    "model_file": "benzene.glb",
+    "model_url": "https://storage.lumio.dev/models/benzene.glb",
+    "icon_url": "https://storage.lumio.dev/icons/benzene.png",
+    "summary": "Benzene (C₆H₆) is an organic compound with a hexagonal ring structure of six carbon atoms, each bonded to one hydrogen atom. Its alternating double bonds create a delocalized electron cloud, making it exceptionally stable — a phenomenon called aromaticity.",
+    "key_facts": [
+      "Chemical formula: C₆H₆",
+      "Has a planar hexagonal ring structure",
+      "All carbon-carbon bonds are equal length due to resonance",
+      "Discovered by Michael Faraday in 1825",
+      "Is the simplest aromatic hydrocarbon",
+      "Structure proposed by August Kekulé in 1865"
+    ],
+    "hotspots": [
+      { "label": "Carbon Ring", "description": "Six carbon atoms arranged in a planar hexagonal ring with delocalized electrons.", "position": { "x": 0.0, "y": 0.0, "z": 0.0 } }
+    ],
+    "voice_script": "This is benzene, C6H6, the simplest aromatic compound. Its six carbon atoms form a perfect hexagonal ring. The electrons are delocalized across the entire ring, making benzene unusually stable.",
+    "aliases": ["benzene ring", "c6h6", "aromatic ring", "benzene structure"]
+  },
+  {
+    "concept_id": "carbon-atom",
+    "concept_name": "Carbon Atom",
+    "category": "Chemistry",
+    "model_file": "carbon_atom.glb",
+    "model_url": "https://storage.lumio.dev/models/carbon_atom.glb",
+    "icon_url": "https://storage.lumio.dev/icons/carbon_atom.png",
+    "summary": "Carbon is the sixth element in the periodic table, with an atomic number of 6. It has four valence electrons, allowing it to form four covalent bonds, making it the backbone of organic chemistry and the basis of all known life.",
+    "key_facts": [
+      "Atomic number: 6, with 6 protons and 6 electrons",
+      "Has 4 valence electrons — can form 4 bonds",
+      "Exists in allotropes: diamond, graphite, fullerene, graphene",
+      "Is the basis of organic chemistry",
+      "Found in all known living organisms"
+    ],
+    "hotspots": [
+      { "label": "Nucleus", "description": "Contains 6 protons and typically 6 neutrons.", "position": { "x": 0.0, "y": 0.0, "z": 0.0 } },
+      { "label": "Valence Shell", "description": "The outer shell with 4 electrons available for bonding.", "position": { "x": 0.4, "y": 0.3, "z": 0.0 } }
+    ],
+    "voice_script": "This is a carbon atom, element number 6. It has 6 protons in its nucleus and 4 valence electrons in its outer shell. These four electrons allow carbon to form four covalent bonds, making it the foundation of all organic molecules and life itself.",
+    "aliases": ["carbon", "carbon element", "element 6", "carbon structure"]
+  }
+]
