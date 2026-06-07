@@ -9,6 +9,8 @@ public class TapToPlace : MonoBehaviour
 
     private ARRaycastManager raycastManager;
 
+    private bool objectPlaced = false;
+
     static List<ARRaycastHit> hits = new();
 
     void Start()
@@ -18,6 +20,10 @@ public class TapToPlace : MonoBehaviour
 
     void Update()
     {
+        // Object already placed
+        if (objectPlaced)
+            return;
+
         if (Input.touchCount == 0)
             return;
 
@@ -38,6 +44,8 @@ public class TapToPlace : MonoBehaviour
                 pose.position,
                 pose.rotation
             );
+
+            objectPlaced = true;
         }
     }
 }

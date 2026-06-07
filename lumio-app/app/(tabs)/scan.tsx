@@ -105,6 +105,48 @@ export default function ScanScreen() {
     }
   }
 
+
+
+  const handleGenerate = () => {
+    const query = concept.toLowerCase().trim();
+
+    if (
+      query.includes("heart")
+    ) {
+      router.push("/heart-viewer");
+    } else if (
+      query.includes("brain")
+    ) {
+      router.push("/brain-viewer");
+    } else if (
+      query.includes("dna")
+    ) {
+      router.push("/dna-viewer");
+    } else if (
+      query.includes("solar")
+    ) {
+      router.push("/solar-viewer");
+    } else if (
+      query.includes("earth")
+    ) {
+      router.push("/solar-viewer");
+    } else if (
+      query.includes("mars")
+    ) {
+      router.push("/mars-viewer");
+    } else if (
+      query.includes("rover")
+    ) {
+      router.push("/mars-viewer");
+    } else if (
+      query.includes("perseverance")
+    ) {
+      router.push("/mars-viewer");
+    } else {
+      router.push("/result");
+    }
+  };
+
   return (
     <View style={styles.container}>
       <AppHeader title="Scan & Discover" />

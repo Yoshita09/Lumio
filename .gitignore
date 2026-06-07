@@ -41,3 +41,15 @@ __pycache__/
 venv/
 env/
 .venv/
+# Unity builds
+*.apk
+*.aab
+
+# Large models
+*.tgz
+*.apk
+*.aab
+*.obj
+*.OBJ
+*.glb
+*.gltf

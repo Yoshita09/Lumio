@@ -26,10 +26,10 @@ export const FEATURED_CONCEPTS: Concept[] = [
   },
 
   {
-    id: "4",
-    title: "Earth",
-    subtitle: "3D planetary model",
-    category: "Geography",
-    icon: "earth",
-  },
+  id: "4",
+  title: "Solar System",
+  subtitle: "Explore planets and orbital motion",
+  category: "Astronomy",
+  icon: "earth",
+}
 ];
